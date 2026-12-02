@@ -9,7 +9,21 @@ def add(a: float, b: float) -> float:
 
 
 def divide(a: float, b: float) -> float:
-    return a / b  # BUG (issue 1): ZeroDivisionError instead of a clear ValueError
+    """Divide a by b.
+
+    Args:
+        a: The dividend.
+        b: The divisor.
+
+    Returns:
+        The quotient a / b.
+
+    Raises:
+        ValueError: If b is zero.
+    """
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b
 
 
 def mean(values: list[float]) -> float:
