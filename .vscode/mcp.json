@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "ci-insights": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["${workspaceFolder}/mcp/ci_insights.py"]
+    }
+  }
+}

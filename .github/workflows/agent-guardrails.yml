@@ -1,0 +1,30 @@
+# Deterministic gate for agent-authored PRs (branches copilot/* or agent/*).
+# The guardrail script is taken from the BASE branch, so the agent cannot weaken it in its own PR.
+name: agent-guardrails
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guardrails:
+    if: startsWith(github.head_ref, 'copilot/') || startsWith(github.head_ref, 'agent/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Load guardrail script from base branch
+        run: git show "origin/${BASE_REF}:scripts/guardrails.py" > "$RUNNER_TEMP/guardrails.py"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+      - name: Run guardrails
+        run: python "$RUNNER_TEMP/guardrails.py"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          MAX_CHANGED_LINES: "300"
