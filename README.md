@@ -3,6 +3,7 @@
 Practice repo for agentic developer workflows on GitHub (Copilot coding agent, Copilot CLI, custom instructions, skills, MCP, guardrails).
 
 ## Functions
+Available calculator functions:
 - `add(a, b)`
 - `divide(a, b)`
 - `mean(values)`
